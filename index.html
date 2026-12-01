@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcdcdc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Strength">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Surf + Ski Strength</title>
+<style>
+:root{--bg:#dcdcdc;--card:#fff;--ink:#000;--mu:#6b6b6b;--tick:#cfcfcf;--line:#e4e4e4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--card:#1b1b1b;--ink:#fff;--mu:#9a9a9a;--tick:#444;--line:#2e2e2e}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--card:#1b1b1b;--ink:#fff;--mu:#9a9a9a;--tick:#444;--line:#2e2e2e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,"Helvetica Neue",sans-serif;padding:14px 14px 130px;max-width:520px;margin:0 auto}
+.f{font-family:"Avenir Next Condensed","Arial Narrow","Arial Narrow","Helvetica Neue",sans-serif;font-weight:700}
+.hero{position:relative;aspect-ratio:1;background:var(--card);border-radius:22%;width:100%;max-width:360px;margin:6px auto 14px;display:grid;place-items:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero svg line{stroke:var(--tick);stroke-width:1.8;stroke-linecap:round}
+.hero svg line.on{stroke:var(--ink)}
+.big{font-size:min(36vw,150px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sub{position:absolute;bottom:25%;left:0;right:0;text-align:center;color:var(--mu);font:500 15px "Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:.02em}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:10px 0 8px;font:700 22px "Avenir Next Condensed","Arial Narrow",sans-serif;line-height:1}
+.tab small{display:block;font:500 12px "Avenir Next Condensed","Arial Narrow",sans-serif;color:var(--mu);margin-top:4px;height:14px}
+.tab.on{background:var(--ink);color:var(--bg)}
+.tab.on small{color:var(--bg);opacity:.7}
+.sheet{background:var(--card);border-radius:28px;padding:14px 16px 10px}
+.sheet h2{font:700 30px/1.1 "Avenir Next Condensed","Arial Narrow",sans-serif;margin:4px 0 2px}
+.sheet .w{color:var(--mu);font-size:15px;margin:0 0 6px}
+.ex{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;min-height:70px;cursor:pointer}
+.chk{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:none;color:transparent;display:grid;place-items:center;padding:0}
+.chk svg{width:18px;height:18px}
+.done .chk{background:var(--ink);color:var(--card)}
+.nm{flex:1;font-weight:600;line-height:1.25}
+.done .nm{color:var(--mu);text-decoration:line-through;text-decoration-thickness:1px}
+.dose{font:700 22px/1.05 "Avenir Next Condensed","Arial Narrow",sans-serif;text-align:right;max-width:8ch}
+.more{display:none;padding:0 0 16px 48px;color:var(--mu);font-size:15.5px}
+.open .more{display:block}
+.more a{display:inline-block;margin-top:8px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+.hist{margin-top:14px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.mh b{font-size:20px}
+.mh button{border:0;background:none;color:var(--ink);font:500 15px inherit;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{color:var(--mu);font:500 12px "Avenir Next Condensed","Arial Narrow",sans-serif}
+.cal .d{border-radius:12px;padding:6px 0 4px;font:700 18px/1 "Avenir Next Condensed","Arial Narrow",sans-serif;min-height:48px}
+.cal .d em{display:block;font:500 11px "Avenir Next Condensed","Arial Narrow",sans-serif;font-style:normal;height:13px;color:var(--mu);margin-top:3px}
+.cal .d.hit{background:var(--ink);color:var(--card)}
+.cal .d.hit em{color:var(--card);opacity:.8}
+.cal .d.td{outline:2px solid var(--ink);outline-offset:-2px}
+.rbtn{display:inline-block;margin-top:10px;padding:10px 16px;border:0;border-radius:14px;background:var(--ink);color:var(--card);font:700 18px "Avenir Next Condensed","Arial Narrow",sans-serif}
+.foot{color:var(--mu);font-size:14px;margin:10px 4px 0}
+.reset{margin:10px 0 0;padding:10px 0;border:0;background:none;color:var(--mu);font:inherit;text-decoration:underline;text-underline-offset:3px}
+.timer{position:fixed;left:14px;right:14px;max-width:492px;margin:0 auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:26px;padding:8px;display:flex;gap:6px;align-items:center;z-index:20}
+.timer span{flex:1;padding-left:12px;font:500 16px "Avenir Next Condensed","Arial Narrow",sans-serif}
+.timer button{border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:700 20px "Avenir Next Condensed","Arial Narrow",sans-serif;padding:12px 0;width:64px}
+button:focus-visible,.row:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));overflow:auto}
+.go.on{display:flex}
+.go .hero{margin:8px auto}
+.ph{font:700 22px "Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.gn{font:700 28px/1.15 "Avenir Next Condensed","Arial Narrow",sans-serif;text-align:center;margin-top:4px;max-width:20ch}
+.gs{color:var(--mu);text-align:center;margin-top:4px;font-size:16px}
+.gx{display:flex;gap:8px;width:100%;max-width:360px;margin-top:auto;padding-top:14px}
+.gx button{flex:1;border:0;border-radius:20px;background:var(--ink);color:var(--card);font:700 22px "Avenir Next Condensed","Arial Narrow",sans-serif;padding:16px 0}
+.gx button#ge{background:var(--card);color:var(--ink)}
+.gv{margin-top:10px;border:0;background:none;color:var(--mu);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.go.rest .hero{background:var(--ink);color:var(--card)}
+.go.rest .hero svg line{stroke:#666}
+.go.rest .hero svg line.on{stroke:var(--card)}
+.go.rest .sub{color:var(--card);opacity:.7}
+</style>
+</head>
+<body>
+<section class="hero" id="hero" aria-live="polite"><svg id="ring" viewBox="0 0 300 300" aria-hidden="true"></svg><div class="big f" id="big"></div><div class="sub" id="sub"></div></section>
+<nav class="tabs" id="tabs" aria-label="Sessions"></nav>
+<main id="view"></main>
+<div class="go" id="go"><div class="ph" id="gph"></div><section class="hero"><svg id="gring" viewBox="0 0 300 300" aria-hidden="true"></svg><div class="big f" id="gbig"></div><div class="sub" id="gsub"></div></section><div class="gn" id="gnm"></div><div class="gs" id="gst"></div><div class="gx"><button id="gp">Pause</button><button id="gk">Skip</button><button id="ge">End</button></div><button class="gv" id="gv">Voice on</button></div>
+<div class="timer" id="timer"><span id="tl">Rest</span><button data-s="45">45</button><button data-s="60">60</button><button data-s="90">90</button></div>
+<script>
+const Y=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const D={
+A:{day:"Mon",n:"Legs",t:"Legs and hinge",w:"Monday. Skip it before a big surf day.",x:[
+["Single-leg RDL with kettlebell","4×8 each side","Soft knee, hips back, flat back. Reach the bell toward the floor, then squeeze the glute to stand. Pick a spot on the floor to stay balanced.","single leg RDL kettlebell form"],
+["Bulgarian split squat, goblet hold","3×8–10 each side","Rear foot on a chair. Lower for 3 seconds, front knee over the toes, chest tall. The slow lowering builds ski legs.","bulgarian split squat goblet kettlebell"],
+["Band lateral walks","3×12 each way","Band above the knees, slight squat, short steps. Toes forward, knees don’t cave in.","band lateral walk form"],
+["Single-leg calf raise","3×12 each side","Pause 1 second at the top, lower for 3. Hold a wall for balance.","single leg calf raise slow"],
+["Wall sit in ski position","3×45 sec","Thighs parallel, back flat on the wall, weight in the heels. Rest the kettlebell on your lap when it gets easy.","wall sit ski training"]]},
+B:{day:"Wed",n:"Pull",t:"Pull and core",w:"Wednesday.",x:[
+["Pull-ups","5 sets","Stop 2 reps before failure. If that’s easy, lower for 5 seconds each rep. Shoulders down, chest to the bar.","pull up form negatives"],
+["Overhead press, kettlebell or band","3×8 each side","Ribs down, glute tight, press straight up past the ear. Don’t arch the lower back.","kettlebell overhead press form"],
+["Feet-elevated push-ups","3×max minus 2","Feet on a chair, body in one line, elbows about 45° from the body.","feet elevated push up form"],
+["Band pull-aparts","3×15","Squeeze the shoulder blades together, slow return. This protects your shoulders from paddling.","band pull apart face pull"],
+["Band Pallof press","3×10 each side","Stand side-on to the anchor, press out and resist the twist. Hold 2 seconds.","pallof press band"],
+["Dead bug","3×30 sec","Lower back pressed into the floor. Lower the opposite arm and leg slowly.","dead bug exercise form"]]},
+C:{day:"Fri",n:"Power",t:"Power and mobility",w:"Friday or Saturday.",x:[
+["Kettlebell swings","8×10","Rest 15 seconds between sets. Hinge, don’t squat. Snap the hips and let the bell float to chest height.","kettlebell swing form"],
+["Small lateral hops","4×6 each side","Short, low hops, sticking each landing for 2 seconds. Add distance only when it feels fully pain-free. This is ski landing practice.","lateral bound skater jump"],
+["Turkish get-up","3×2 each side","Slow, eyes on the bell, wrist stacked. Practice with a shoe on your fist first.","turkish get up kettlebell tutorial"],
+["Shallow Cossack squat","3×8 each side","Bodyweight only. Go only as deep as stays pain-free, knee tracking over the toes, heel down. Stop at any pinch or catch.","cossack squat form"],
+["Mobility finisher","1 round","90/90 hip switches ×10, couch stretch 1 min each side, thoracic rotations ×8 each side.","90 90 hip switch couch stretch"]]},
+K:{day:"Knee",n:"Care",t:"Knee block",w:"About 8 minutes, 3 to 4 times a week. Keep pain at 3 out of 10 or lower, settled within 24 hours.",x:[
+["Band terminal knee extensions","3×15","Band behind the knee, foot planted. Bend slightly, then straighten fully and squeeze the quad. Slow.","terminal knee extension band"],
+["Spanish squat hold","4×30 sec","Band behind both knees, anchored in front. Sit back with shins vertical. Works the quads with less joint stress.","spanish squat band knee"],
+["Slow step-downs","3×8 each side","Low step. Lower for 3 seconds, knee over the toes, lightly tap the heel. Pain-free range only.","slow step down knee control"],
+["Hamstring bridge walkouts","3×10","Bridge up, walk the feet out and back slowly. The hamstrings support the knee from behind.","hamstring bridge walkout"],
+["Tibialis raises","3×15","Back against a wall, feet forward, lift the toes. Helps the shin and knee absorb landings.","tibialis raise wall"]]},
+Z:{day:"Daily",n:"Desk",t:"Desk breaks",w:"Every day, across your 8 hours at the computer.",x:[
+["Two-minute reset","every hour","10 air squats, a hip-flexor stretch, or a lap of the house. It switches your glutes back on.","hip flexor stretch desk break"],
+["Walk after lunch","10–15 min","Easy pace, outside. The cheapest way to offset a day of sitting.",""],
+["Morning yoga","10 min","Already in place. It covers your baseline flexibility, so no extra stretching sessions.",""]]}
+};
+const keys=Object.keys(D),dow=new Date().getDay();
+const todayKey={1:"A",3:"B",5:"C"}[dow];
+const R={A:[90,90,45,45,60],B:[120,90,60,45,45,45],C:[90,60,90,60,30],K:[30,45,60,45,30]};
+let cur={0:"A",1:"A",2:"B",3:"B",4:"C",5:"C",6:"A"}[dow],open=null,st=new Date().toDateString(),S={d:st,c:{}};
+try{const r=JSON.parse(localStorage.getItem("wk2")||"null");if(r&&r.d===st)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem("wk2",JSON.stringify(S))}catch(e){}};
+let H={},mo=0;
+try{H=JSON.parse(localStorage.getItem("wkh")||"{}")}catch(e){}
+const saveH=()=>{try{localStorage.setItem("wkh",JSON.stringify(H))}catch(e){}};
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function sync(){if(cur==="Z")return;const k=dk(new Date()),all=D[cur].x.every((_,i)=>S.c[cur+i]);let a=H[k]||[];const has=a.includes(cur);
+ if(!all)return;const c0=cur;if(!has)a.push(cur);setTimeout(()=>{D[c0].x.forEach((_,i)=>delete S.c[c0+i]);save();render()},1800);
+ if(a.length)H[k]=a;else delete H[k];saveH()}
+function hist(){
+ const now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+mo,1),y=first.getFullYear(),m=first.getMonth();
+ const days=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7,today=dk(now),plan={1:1,3:1,5:1};
+ const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+ let ss=0,kk=0;for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const a=H[dk(d)]||[];ss+=a.filter(x=>"ABC".includes(x)).length;kk+=a.includes("K")?1:0}
+ let g=`<div class="sheet hist"><h2>Tracker</h2><p class="w">This week: ${ss} of 3 sessions, knee block ${kk} of 3</p><div class="mh"><button data-m="-1">Prev</button><b class="f">${first.toLocaleString("en",{month:"long",year:"numeric"})}</b><button data-m="1">Next</button></div><div class="cal">`;
+ "MTWTFSS".split("").forEach(x=>g+=`<span class="h">${x}</span>`);
+ for(let i=0;i<off;i++)g+=`<span></span>`;
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=dk(dt),a=H[k]||[];
+  g+=`<span class="d ${a.length?"hit":""} ${k===today?"td":""}">${d}<em>${a.length?a.join(""):(plan[dt.getDay()]?"·":"")}</em></span>`}
+ return g+`</div><p class="foot">Dots mark your planned Mon, Wed and Fri sessions at 13:30. Letters show what you completed.</p></div>`}
+const CK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>';
+const NS="http://www.w3.org/2000/svg";
+function ring(p,id){
+ const r=document.getElementById(id||"ring");r.innerHTML="";
+ const path=document.createElementNS(NS,"path");
+ path.setAttribute("d","M150 16H226A58 58 0 0 1 284 74V226A58 58 0 0 1 226 284H74A58 58 0 0 1 16 226V74A58 58 0 0 1 74 16Z");
+ r.appendChild(path);const L=path.getTotalLength(),N=60;
+ for(let i=0;i<N;i++){const l=L*i/N,a=path.getPointAtLength(l),b=path.getPointAtLength(l+.5);
+  let tx=b.x-a.x,ty=b.y-a.y;const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+  const nx=-ty,ny=tx,len=i%5===0?13:9;
+  const ln=document.createElementNS(NS,"line");
+  ln.setAttribute("x1",a.x);ln.setAttribute("y1",a.y);ln.setAttribute("x2",a.x+nx*len);ln.setAttribute("y2",a.y+ny*len);
+  if(i<Math.round(p*N))ln.setAttribute("class","on");r.appendChild(ln)}
+ path.remove();
+}
+function render(){
+ document.getElementById("tabs").innerHTML=keys.map(k=>`<button class="tab ${k===cur?"on":""}" data-k="${k}">${D[k].day}<small>${k===todayKey?"today":D[k].n}</small></button>`).join("");
+ const d=D[cur];
+ let h=`<div class="sheet"><h2>${d.t}</h2><p class="w">${d.w}</p>${G[cur]?`<button class="rbtn" id="gs">Start guided session</button>`:""}`;
+ d.x.forEach((e,i)=>{const id=cur+i,on=S.c[id];
+ h+=`<div class="ex ${on?"done":""} ${open===id?"open":""}"><div class="row" data-o="${id}" role="button" tabindex="0" aria-expanded="${open===id}"><button class="chk" data-c="${id}" aria-label="Mark ${e[0]} done" aria-pressed="${!!on}">${CK}</button><span class="nm">${e[0]}</span><span class="dose">${e[1]}</span></div><div class="more">${e[2]}${R[cur]?`<br><button class="rbtn" data-r="${R[cur][i]}">Average rest ${R[cur][i]} sec</button>`:""}${e[3]?`<br><a href="${Y(e[3])}" target="_blank" rel="noopener">Watch a demo</a>`:""}</div></div>`});
+ h+=`</div>`;
+ if(cur!=="Z")h+=`<p class="foot">Tap an exercise for form cues. When every set hits the top of the range, slow the lowering, then add reps, then switch to a harder variation.</p>`;
+ if(cur!=="Z")h+=`<div style="margin:12px 0 0"><button class="rbtn" id="md">Mark session done</button></div>`;
+ h+=`<button class="reset" id="rs">Clear checkmarks</button>`;
+ sync();h+=hist();document.getElementById("view").innerHTML=h;
+ hero();
+}
+function hero(){
+ if(iv)return;
+ const d=D[cur],n=d.x.length,done=d.x.filter((_,i)=>S.c[cur+i]).length;
+ document.getElementById("big").textContent=done+"/"+n;
+ document.getElementById("sub").textContent=d.n;
+ ring(n?done/n:0);
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=t.dataset.k;open=null;render();return}
+ const rb=e.target.closest("[data-r]");if(rb){startT(+rb.dataset.r);return}
+ const c=e.target.closest("[data-c]");if(c){const id=c.dataset.c;S.c[id]=!S.c[id];save();render();const ix=+id.slice(1);if(S.c[id]&&R[cur]&&ix<R[cur].length-1)startT(R[cur][ix]);return}
+ const o=e.target.closest("[data-o]");if(o){open=open===o.dataset.o?null:o.dataset.o;render();return}
+ if(e.target.id==="gs"){startG();return}
+ if(e.target.id==="md"){D[cur].x.forEach((_,i)=>S.c[cur+i]=true);save();render();return}
+ const mv=e.target.closest("[data-m]");if(mv){mo+=+mv.dataset.m;render();return}
+ if(e.target.id==="rs"){S.c={};save();render();return}
+ const b=e.target.closest(".timer button");if(b)startT(+b.dataset.s);
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.o){e.preventDefault();e.target.click()}});
+let iv=null;const tm=document.getElementById("timer"),tl=document.getElementById("tl");
+function startT(s){clearInterval(iv);let r=s;
+ tl.textContent="Resting";
+ tm.querySelectorAll("button").forEach(b=>{b.textContent="Stop";b.dataset.stop=1});
+ const show=()=>{document.getElementById("big").textContent=r;document.getElementById("sub").textContent="rest";ring(r/s)};show();
+ iv=setInterval(()=>{r--;if(r<=0)stopT(true);else show()},1000);
+}
+function stopT(end){clearInterval(iv);iv=null;tl.textContent=end?"Next set":"Rest";
+ const L=[45,60,90];tm.querySelectorAll("button").forEach((b,i)=>{b.textContent=L[i];b.dataset.s=L[i];delete b.dataset.stop});
+ if(end){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+ hero();}
+tm.addEventListener("click",e=>{if(e.target.dataset&&e.target.dataset.stop){e.stopPropagation();stopT(false)}},true);
+const G={A:[[4,60,45],[3,70,45],[3,40,30],[3,50,30],[3,45,45]],B:[[5,30,90],[3,50,45],[3,40,45],[3,40,30],[3,50,30],[3,30,30]],C:[[8,30,15],[4,40,45],[3,60,45],[3,50,45],[1,180,0]],K:[[3,40,20],[4,30,30],[3,50,30],[3,40,30],[3,35,20]]};
+let q=[],qi=0,gEnd=0,gLeft=0,gPaused=false,gt=null,gvo=true,wl=null,ac=null,lastB=0,lastR=-1;
+function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function say(t){if(!gvo)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function build(){const ex=D[cur].x;q=[{t:"ready",s:5,x:0}];
+ ex.forEach((e,i)=>{const [n,w,r]=G[cur][i];for(let s=1;s<=n;s++){q.push({t:"work",s:w,x:i,set:s,n});
+  if(s<n)q.push({t:"rest",s:r,x:i,next:e[0]+", set "+(s+1)+" of "+n});
+  else if(i<ex.length-1)q.push({t:"rest",s:R[cur][i],x:i,next:ex[i+1][0]})}})}
+function startG(){if(!G[cur])return;build();qi=-1;beep(440,.05);
+ try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>wl=l).catch(()=>{})}catch(e){}
+ document.getElementById("go").classList.add("on");clearInterval(gt);gt=setInterval(tickG,200);nextG()}
+function nextG(){
+ const prev=q[qi];if(prev&&prev.t==="work"&&prev.set===prev.n){S.c[cur+prev.x]=true;save()}
+ qi++;if(qi>=q.length){finishG();return}
+ const st=q[qi],ex=D[cur].x,e=ex[st.x];
+ gLeft=st.s;gEnd=Date.now()+gLeft*1000;gPaused=false;lastB=0;lastR=-1;
+ document.getElementById("gp").textContent="Pause";
+ document.getElementById("go").classList.toggle("rest",st.t!=="work");
+ let ph,nm,sb,vo;
+ if(st.t==="ready"){ph="Get ready";nm=e[0];sb="First exercise";vo="Get ready. First, "+e[0]}
+ else if(st.t==="work"){ph="Work";nm=e[0];sb="Set "+st.set+" of "+st.n+", "+e[1];vo="Go. "+e[0]+", set "+st.set+" of "+st.n}
+ else{ph="Rest";nm="Next: "+st.next;sb=st.s+" sec rest";vo="Rest "+st.s+" seconds. Next, "+st.next}
+ document.getElementById("gph").textContent=ph;document.getElementById("gnm").textContent=nm;document.getElementById("gst").textContent=sb;
+ say(vo);beep(660,.15);upG(gLeft);lastR=gLeft}
+function upG(r){const st=q[qi];document.getElementById("gbig").textContent=r;document.getElementById("gsub").textContent=st.t==="work"?"sec":"rest";ring(st.s?r/st.s:0,"gring")}
+function tickG(){if(gPaused)return;const r=Math.max(0,Math.ceil((gEnd-Date.now())/1000));
+ if(r!==lastR){lastR=r;if(r>0)upG(r)}
+ if(r<=3&&r>0&&r!==lastB){lastB=r;beep(880,.12)}
+ if(r<=0){beep(1200,.3);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}nextG()}}
+function stopG(){clearInterval(gt);gt=null;document.getElementById("go").classList.remove("on");try{wl&&wl.release();wl=null}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function finishG(){stopG();D[cur].x.forEach((_,i)=>S.c[cur+i]=true);save();say("Session complete. Well done.");beep(1000,.4);render()}
+document.getElementById("gp").onclick=()=>{const b=document.getElementById("gp");if(gPaused){gEnd=Date.now()+gLeft*1000;gPaused=false;b.textContent="Pause"}else{gLeft=Math.max(0,(gEnd-Date.now())/1000);gPaused=true;b.textContent="Resume"}};
+document.getElementById("gk").onclick=()=>nextG();
+document.getElementById("ge").onclick=()=>{stopG();render()};
+document.getElementById("gv").onclick=()=>{gvo=!gvo;document.getElementById("gv").textContent=gvo?"Voice on":"Voice off";if(!gvo){try{speechSynthesis.cancel()}catch(e){}}};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+render();
+</script>
+</body>
+</html>
